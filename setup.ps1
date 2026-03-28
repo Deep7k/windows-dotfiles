@@ -55,6 +55,7 @@ Write-Host "Installing App Dependencies..."
 try {
     winget install -e --accept-source-agreements --accept-package-agreements Microsoft.WindowsTerminal > $null
     winget install -e --accept-source-agreements --accept-package-agreements JanDeDobbeleer.OhMyPosh > $null
+    winget install -e --accept-source-agreements --accept-package-agreements Notepad++.Notepad++ > $null
 }
 catch {
     Write-Error "Failed to install Dependencies. Error: $_"
@@ -163,9 +164,6 @@ catch {
     Write-Error "Unable to create symlinks Error: $_"
 }
 
-Compress-Archive -Path $notepadDataPath -DestinationPath $env:APPDATA\Notepad++\ConfigBackup$(Get-Date -Format "yyyyMMddHH") -CompressionLevel Fastest
-Copy-Item -Path $notepadTarget -Destination $notepadDataPath -Force
-
 # Check and install PS Modules
 Write-Host "Installing Powershell modules..."
 try {
@@ -174,6 +172,24 @@ try {
 }
 catch {
     Write-Error "Failed to install Terminal Icons and posh git. Error: $_"
+}
+
+# Configure Notepad ++
+Compress-Archive -Path $notepadDataPath -DestinationPath $env:APPDATA\Notepad++\ConfigBackup$(Get-Date -Format "yyyyMMddHH") -CompressionLevel Fastest
+Copy-Item -Path $notepadTarget -Destination $notepadDataPath -Force
+
+# Configure git
+do {
+    $gitConfigChoice = Read-Host -prompt "Do you want to reconfigure git? [y/n]"
+} until ($gitConfigChoice -match '^[yn]$')
+
+if ($gitConfigChoice -eq 'y') {
+    $gitEmail = Read-Host -prompt "Enter your git Email"
+    $gitName = Read-Host -prompt "Enter your git Name"
+
+    git config --global User.Name "$gitName"
+    git config --global User.Email "$gitEmail"
+    Write-Host "Git successfully reconfigured."
 }
 
 Write-Host "Setup Complete. Please restart Windows Terminal for the changes to take effect"
