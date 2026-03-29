@@ -3,6 +3,7 @@ Powershell/Modules
 Powershell/Help
 Powershell/Scripts/InstalledScriptInfos
 Powershell/Microsoft.VSCode_profile.ps1
+Powershell/powershell.config.json
 
 # Ignore everything in Notepad++ directory.
 Notepad++/*
@@ -13,3 +14,4 @@ Notepad++/**/
 !Notepad++/stylers.xml
 # Nvim
 lazy-lock.json
+
