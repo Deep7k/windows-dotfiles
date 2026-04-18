@@ -28,6 +28,7 @@ Set-PSReadLineOption -HistoryNoDuplicates:$True
 Set-Alias npp 'C:\Program Files\Notepad++\notepad++.exe'
 Set-Alias wget Invoke-WebRequest
 New-Alias -Name iamhere -Value Send-Keystroke
+New-Alias -Name dtagc -Value ConvertTo-TagCSV
 
 # Environment Variables
 $env:GIT_SSH = "C:\Windows\system32\OpenSSH\ssh.exe"
@@ -62,4 +63,27 @@ function Send-Keystroke {
     $wsh.SendKeys('+{F15}')
     Start-Sleep -Seconds $KeystrokeInterval
   }
+}
+
+function ConvertTo-TagCSV {
+    param(
+        [string]$FilePath,
+        [switch]$Paste
+    )
+
+    if ($Paste) {
+        $RawData = Get-Clipboard
+    } elseif ($FilePath) {
+        $RawData = Get-Content $FilePath
+    } else {
+        Write-Error "Provide either -FilePath or -Paste"
+        return
+    }
+
+    $RawData -split "`n" |
+        ForEach-Object { $_.Trim() } |
+        Where-Object { $_ -ne '' -and $_ -ne '?' } |
+        ForEach-Object { $_ -replace '\s+[\d.]+[kKmM]?$', '' } |
+        Where-Object { $_ -ne '' } |
+        Join-String -Separator ','
 }
