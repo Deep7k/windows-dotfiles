@@ -1,11 +1,9 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions": 
-    [
+    "actions": [
         {
-            "command": 
-            {
+            "command": {
                 "action": "copy",
                 "singleLine": false
             },
@@ -16,17 +14,16 @@
             "id": "User.paste"
         },
         {
-            "command": 
-            {
+            "command": "find",
+            "id": "User.find"
+        },
+        {
+            "command": {
                 "action": "splitPane",
                 "split": "auto",
                 "splitMode": "duplicate"
             },
             "id": "User.splitPane.A6751878"
-        },
-        {
-            "command": "find",
-            "id": "User.find"
         }
     ],
     "centerOnLaunch": false,
@@ -36,8 +33,7 @@
     "initialCols": 92,
     "initialPosition": "750,420",
     "initialRows": 22,
-    "keybindings": 
-    [
+    "keybindings": [
         {
             "id": null,
             "keys": "ctrl+insert"
@@ -75,40 +71,35 @@
             "keys": "ctrl+c"
         },
         {
-            "id": "User.find",
-            "keys": "ctrl+shift+f"
-        },
-        {
             "id": "User.paste",
             "keys": "ctrl+v"
+        },
+        {
+            "id": "User.find",
+            "keys": "ctrl+shift+f"
         },
         {
             "id": "User.splitPane.A6751878",
             "keys": "alt+shift+d"
         }
     ],
-    "newTabMenu": 
-    [
+    "newTabMenu": [
         {
             "type": "remainingProfiles"
         }
     ],
-    "profiles": 
-    {
-        "defaults": 
-        {
+    "profiles": {
+        "defaults": {
             "bellStyle": "taskbar",
-            "colorScheme": "NeoSolarized Dark",
-            "cursorShape": "filledBox",
-            "font": 
-            {
+            "colorScheme": "Steady",
+            "cursorShape": "underscore",
+            "font": {
                 "face": "CaskaydiaCove Nerd Font Mono",
-                "size": 11.8
+                "size": 10.2
             },
             "intenseTextStyle": "all"
         },
-        "list": 
-        [
+        "list": [
             {
                 "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
                 "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
@@ -144,11 +135,22 @@
                 "hidden": false,
                 "name": "Ubuntu",
                 "source": "Microsoft.WSL"
+            },
+            {
+                "guid": "{321c7748-036f-5583-a203-3327b9e184c4}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{5a57e4c5-c970-5c5c-84f5-6f284e16a4de}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
             }
         ]
     },
-    "schemes": 
-    [
+    "schemes": [
         {
             "background": "#0E1019",
             "black": "#232323",
@@ -171,6 +173,29 @@
             "selectionBackground": "#002A3B",
             "white": "#FFFFFF",
             "yellow": "#FFB900"
+        },
+        {
+            "name": "Tide",
+            "background": "#070B10",
+            "foreground": "#CFDBE6",
+            "cursorColor": "#22E0FF",
+            "selectionBackground": "#1C2733",
+            "black": "#16212C",
+            "red": "#FF5EA8",
+            "green": "#7CF2C4",
+            "yellow": "#FFB547",
+            "blue": "#2A9BFF",
+            "purple": "#B56CFF",
+            "cyan": "#22E0FF",
+            "white": "#CFDBE6",
+            "brightBlack": "#5A6B7D",
+            "brightRed": "#FF7A59",
+            "brightGreen": "#A6FFDC",
+            "brightYellow": "#FFD08A",
+            "brightBlue": "#6CC0FF",
+            "brightPurple": "#CF9BFF",
+            "brightCyan": "#A8FBFF",
+            "brightWhite": "#F2FBFF"
         },
         {
             "background": "#12121A",
@@ -240,6 +265,29 @@
             "selectionBackground": "#FFFFFF",
             "white": "#CCCCCC",
             "yellow": "#A2734C"
+        },
+        {
+            "name": "Steady",
+            "background": "#1B1F27",
+            "foreground": "#D4D8E0",
+            "cursorColor": "#FFB454",
+            "selectionBackground": "#3A4A66",
+            "black": "#232833",
+            "red": "#E06C6C",
+            "green": "#8CC98A",
+            "yellow": "#E5C07B",
+            "blue": "#6CA8E8",
+            "purple": "#B39DDB",
+            "cyan": "#6CC5C0",
+            "white": "#C5CAD3",
+            "brightBlack": "#818999",
+            "brightRed": "#FF7A7A",
+            "brightGreen": "#A8E0A5",
+            "brightYellow": "#FFD68A",
+            "brightBlue": "#8EC1FF",
+            "brightPurple": "#CDB8F0",
+            "brightCyan": "#8FE0DA",
+            "brightWhite": "#EEF0F4"
         }
     ],
     "showTerminalTitleInTitlebar": false,

@@ -1,9 +1,9 @@
 [user]
-	name = DEEPAK N A
+	name = Deepak N A
 	email = 60418902+Deep7k@users.noreply.github.com
 [core]
 	autocrlf = true
-	editor = nvim.exe
+	editor = notepad++.exe
 [pager]
 	diff = false
 [diff]
