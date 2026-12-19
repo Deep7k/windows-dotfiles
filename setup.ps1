@@ -6,7 +6,9 @@
     from this Dotfiles repository. It can also verify and remove the setup.
     Run without parameters for the interactive menu, or pass -Action to run one
     step non-interactively.
-    Requires PowerShell 7+ and Administrative privilege.
+    Requires PowerShell 7+. Run it from a normal (non-admin) window: when a step
+    needs Administrator rights (links, fonts, installs) it opens an elevated
+    PowerShell and you approve the Windows UAC prompt.
 .NOTES
     Author: Deepak N A
 .LINK
@@ -18,7 +20,6 @@
 #>
 
 #Requires -Version 7
-#Requires -RunAsAdministrator
 
 [CmdletBinding()]
 param (
@@ -27,7 +28,14 @@ param (
 
     [switch]$WithFonts,
 
-    [switch]$WithOptionalApps
+    [switch]$WithOptionalApps,
+
+    [switch]$UninstallApps,
+
+    [switch]$UninstallModules,
+
+    # Internal: set when this script relaunches itself with admin rights.
+    [switch]$Elevated
 )
 
 $RepoUrl = 'https://github.com/Deep7k/windows-dotfiles'
@@ -159,6 +167,35 @@ function Test-Internet {
     return $false
 }
 
+# ---------------------------------------------------------------- elevation
+
+function Test-IsAdmin {
+    $principal = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
+    return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+# Runs one action of this script in an elevated pwsh and waits for it to finish.
+function Invoke-Elevated {
+    param ([string]$Name, [string[]]$Extra = @())
+
+    $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"",
+        '-Action', $Name, '-Elevated') + $Extra
+    Write-Host 'This step needs Administrator rights. Approve the Windows prompt to continue.' -ForegroundColor Yellow
+    try {
+        $process = Start-Process -FilePath (Get-Process -Id $PID).Path -ArgumentList $arguments `
+            -Verb RunAs -Wait -PassThru -ErrorAction Stop
+    }
+    catch {
+        Write-Host 'Elevation was cancelled or failed. Nothing was changed.' -ForegroundColor Red
+        return $false
+    }
+    if ($process.ExitCode -ne 0) {
+        Write-Host 'The elevated step reported errors. See its window output.' -ForegroundColor Red
+        return $false
+    }
+    return $true
+}
+
 # ------------------------------------------------------------------ install
 
 function Install-Apps {
@@ -271,16 +308,13 @@ function Set-GitIdentity {
     Write-Host '  Git reconfigured.'
 }
 
-function Invoke-Install {
-    if (-not (Test-Internet)) { return }
-
-    $fonts = $WithFonts -or (-not $Action -and (Read-YesNo 'Install fonts?'))
-    $optional = $WithOptionalApps -or (-not $Action -and (Read-YesNo 'Install optional apps?'))
-    Write-Host
+# Needs admin: winget installs, fonts, symlinks, machine-wide modules.
+function Invoke-InstallWork {
+    if (-not (Test-Internet)) { throw 'No internet connection.' }
 
     Install-Apps
-    if ($optional) { Install-OptionalApps }
-    if ($fonts) { Install-Fonts }
+    if ($WithOptionalApps) { Install-OptionalApps }
+    if ($WithFonts) { Install-Fonts }
 
     Write-Host 'Dotfiles' -ForegroundColor Yellow
     foreach ($link in $Links) {
@@ -290,10 +324,35 @@ function Invoke-Install {
 
     Install-NotepadConfig
     Install-Modules
-    Set-GitIdentity
+}
+
+function Invoke-Install {
+    $fonts = $WithFonts -or (-not $Action -and (Read-YesNo 'Install fonts?'))
+    $optional = $WithOptionalApps -or (-not $Action -and (Read-YesNo 'Install optional apps?'))
+    Write-Host
+
+    $extra = @()
+    if ($fonts) { $extra += '-WithFonts' }
+    if ($optional) { $extra += '-WithOptionalApps' }
+
+    if (Test-IsAdmin) {
+        $script:WithFonts = [switch]$fonts
+        $script:WithOptionalApps = [switch]$optional
+        Invoke-InstallWork
+        $ok = $true
+    }
+    else {
+        if (-not (Test-Internet)) { return }
+        $ok = Invoke-Elevated 'Install' $extra
+    }
+
+    # Git identity is per user, so it is set here without admin rights.
+    if ($ok -and -not $Action) { Set-GitIdentity }
 
     Write-Host
-    Write-Host 'Install complete. Restart Windows Terminal for the changes to take effect.' -ForegroundColor Green
+    if ($ok) {
+        Write-Host 'Install complete. Restart Windows Terminal for the changes to take effect.' -ForegroundColor Green
+    }
 }
 
 # ------------------------------------------------------------------- verify
@@ -339,14 +398,8 @@ function Invoke-Verify {
 
 # ------------------------------------------------------------------- remove
 
-function Invoke-Remove {
-    Write-Host 'This removes every dotfiles link so each app falls back to its default config:' -ForegroundColor Yellow
-    foreach ($link in $Links) { Write-Host "  - $($link.Name)" }
-    Write-Host '  - Notepad++ config (backed up to a zip first)'
-    Write-Host 'Earlier .old.<timestamp> backups are left untouched. Apps, fonts and modules stay installed.'
-    if (-not (Read-YesNo 'Continue?')) { return }
-    Write-Host
-
+# Needs admin: deleting links in protected locations, uninstalling apps and modules.
+function Invoke-RemoveWork {
     foreach ($link in $Links) {
         if ((Get-LinkState $link.Path $link.Target) -ne 'Linked') {
             Write-Host "  Skipped $($link.Name): not linked to this repo"
@@ -363,17 +416,47 @@ function Invoke-Remove {
         Write-Host "  Removed Notepad++ config (backup: $zip)"
     }
 
-    if (Read-YesNo 'Also uninstall the winget apps?') {
+    if ($UninstallApps) {
         foreach ($id in $Apps) { winget uninstall -e --id $id }
     }
-    if (Read-YesNo 'Also uninstall the PowerShell modules?') {
+    if ($UninstallModules) {
         foreach ($name in $Modules) {
             Uninstall-Module $name -AllVersions -Force -ErrorAction SilentlyContinue
         }
     }
+}
 
+function Invoke-Remove {
+    Write-Host 'This removes every dotfiles link so each app falls back to its default config:' -ForegroundColor Yellow
+    foreach ($link in $Links) { Write-Host "  - $($link.Name)" }
+    Write-Host '  - Notepad++ config (backed up to a zip first)'
+    Write-Host 'Earlier .old.<timestamp> backups are left untouched. Apps, fonts and modules stay installed.'
+
+    $apps = $UninstallApps
+    $modules = $UninstallModules
+    if (-not $Action) {
+        if (-not (Read-YesNo 'Continue?')) { return }
+        $apps = Read-YesNo 'Also uninstall the winget apps?'
+        $modules = Read-YesNo 'Also uninstall the PowerShell modules?'
+    }
     Write-Host
-    Write-Host 'Remove complete. Restart your terminal and apps to load their default configs.' -ForegroundColor Green
+
+    if (Test-IsAdmin) {
+        $script:UninstallApps = [switch]$apps
+        $script:UninstallModules = [switch]$modules
+        Invoke-RemoveWork
+        $ok = $true
+    }
+    else {
+        $extra = @()
+        if ($apps) { $extra += '-UninstallApps' }
+        if ($modules) { $extra += '-UninstallModules' }
+        $ok = Invoke-Elevated 'Remove' $extra
+    }
+
+    if ($ok) {
+        Write-Host 'Remove complete. Restart your terminal and apps to load their default configs.' -ForegroundColor Green
+    }
 }
 
 # --------------------------------------------------------------------- help
@@ -399,6 +482,24 @@ function Invoke-Action {
         'Remove' { Invoke-Remove }
         'Help' { Show-Help }
     }
+}
+
+# Elevated worker: run one admin action, then keep the window open so the output can be read.
+if ($Elevated) {
+    $exitCode = 0
+    try {
+        switch ($Action) {
+            'Install' { Invoke-InstallWork }
+            'Remove' { Invoke-RemoveWork }
+        }
+    }
+    catch {
+        Write-Host "Error: $_" -ForegroundColor Red
+        $exitCode = 1
+    }
+    Write-Host
+    Read-Host 'Done. Press Enter to close this window' > $null
+    exit $exitCode
 }
 
 if ($Action) {
