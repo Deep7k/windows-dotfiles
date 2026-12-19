@@ -57,10 +57,9 @@ if (-not (Test-InternetConnection)) {
 # Install App Dependencies
 Write-Host "Installing App Dependencies..."
 try {
-    winget install -e --accept-source-agreements --accept-package-agreements Microsoft.WindowsTerminal > $null
-    winget install -e --accept-source-agreements --accept-package-agreements JanDeDobbeleer.OhMyPosh > $null
-    winget install -e --accept-source-agreements --accept-package-agreements Notepad++.Notepad++ > $null
-    winget install -e --accept-source-agreements --accept-package-agreements Neovim.Neovim > $null
+    foreach ($id in 'Microsoft.WindowsTerminal', 'JanDeDobbeleer.OhMyPosh', 'Notepad++.Notepad++', 'Neovim.Neovim') {
+        winget install -e --accept-source-agreements --accept-package-agreements $id > $null
+    }
 }
 catch {
     Write-Error "Failed to install dependencies. Error: $_"
@@ -175,7 +174,7 @@ catch {
 # Backup and copy Notepad++
 if (Test-Path $notepadDataPath) {
     Compress-Archive -Path $notepadDataPath `
-        -DestinationPath "$env:APPDATA\Notepad++\ConfigBackup$(Get-Date -Format 'yyyyMMddHH')" `
+        -DestinationPath "$env:APPDATA\Notepad++ConfigBackup$(Get-Date -Format 'yyyyMMddHH').zip" `
         -CompressionLevel Fastest
 }
 
@@ -190,28 +189,6 @@ try {
 catch {
     Write-Error "Failed to install PowerShell modules. Error: $_"
 }
-
-# Configure Notepad ++
-Compress-Archive -Path $notepadDataPath -DestinationPath $env:APPDATA\Notepad++\ConfigBackup$(Get-Date -Format "yyyyMMddHH") -CompressionLevel Fastest
-Copy-Item -Path $notepadTarget -Destination $notepadDataPath -Force
-
-# Configure git
-do {
-    $gitConfigChoice = Read-Host -prompt "Do you want to reconfigure git? [y/n]"
-} until ($gitConfigChoice -match '^[yn]$')
-
-if ($gitConfigChoice -eq 'y') {
-    $gitEmail = Read-Host -prompt "Enter your git Email"
-    $gitName = Read-Host -prompt "Enter your git Name"
-
-    git config --global User.Name "$gitName"
-    git config --global User.Email "$gitEmail"
-    Write-Host "Git successfully reconfigured."
-}
-
-# Configure Notepad ++
-Compress-Archive -Path $notepadDataPath -DestinationPath $env:APPDATA\Notepad++\ConfigBackup$(Get-Date -Format "yyyyMMddHH") -CompressionLevel Fastest
-Copy-Item -Path $notepadTarget -Destination $notepadDataPath -Force
 
 # Configure git
 do {

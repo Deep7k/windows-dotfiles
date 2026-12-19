@@ -15,8 +15,6 @@ o.smartindent = true
 
 o.ignorecase = true
 o.smartcase = true
-o.hlsearch = true
-o.incsearch = true
 
 o.splitright = true
 o.splitbelow = true
