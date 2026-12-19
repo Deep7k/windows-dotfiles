@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Terminal - .dotfiles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html">.dotfiles</a>
+<nav><a href="index.html">Installation</a><a href="neovim.html">Neovim</a><a href="windows-terminal.html" aria-current="page">Windows Terminal</a><a href="powershell.html">PowerShell</a><a href="https://github.com/Deep7k/windows-dotfiles">GitHub</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Windows Terminal</h1>
+<p class="lead">Settings live in <code>windows-terminal-settings.json</code>, linked to the terminal’s <code>LocalState\settings.json</code>.</p>
+
+<h2>Defaults</h2>
+<div class="table-scroll"><table>
+<tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Default profile</td><td>PowerShell (7)</td></tr>
+<tr><td>Color scheme</td><td>Steady</td></tr>
+<tr><td>Font</td><td>CaskaydiaCove Nerd Font Mono, size 10.2</td></tr>
+<tr><td>Cursor</td><td>Underscore</td></tr>
+<tr><td>Bright text</td><td><code>intenseTextStyle: all</code> (bold and bright)</td></tr>
+<tr><td>Copy on select</td><td>On, plain text only</td></tr>
+<tr><td>Window</td><td>92 columns by 22 rows, title bar title hidden</td></tr>
+<tr><td>Bell</td><td>Flashes the taskbar</td></tr>
+</table></div>
+
+<h2>Keybindings</h2>
+<div class="table-scroll"><table>
+<tr><th>Keys</th><th>Action</th></tr>
+<tr><td><kbd>Ctrl+C</kbd></td><td>Copy (also copies on select)</td></tr>
+<tr><td><kbd>Ctrl+V</kbd></td><td>Paste</td></tr>
+<tr><td><kbd>Ctrl+Shift+F</kbd></td><td>Find</td></tr>
+<tr><td><kbd>Alt+Shift+D</kbd></td><td>Split the pane automatically, duplicating the profile</td></tr>
+</table></div>
+<p>Several stock shortcuts are unbound on purpose: <kbd>Ctrl+Insert</kbd>, <kbd>Shift+Insert</kbd>, <kbd>Ctrl+Shift+Space</kbd>, <kbd>Alt+Space</kbd>, <kbd>Ctrl+Alt+,</kbd> and the <kbd>Ctrl</kbd> + numpad <kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd> zoom keys.</p>
+<p>Other defaults still apply, for example <kbd>Ctrl+Shift+T</kbd> for a new tab and <kbd>Ctrl+Shift+P</kbd> for the command palette. Open <em>Settings</em> and then <em>Actions</em> for the full list.</p>
+
+<h2>Color schemes</h2>
+<p>Included: Argonaut, Tide, Catppuccin Mocha, NeoSolarized Dark, Ubuntu-ColorScheme and <strong>Steady</strong> (the active one). Steady colors:</p>
+<div class="swatches">
+<div class="sw"><i style="background:#1B1F27"></i><span>bg #1B1F27</span></div>
+<div class="sw"><i style="background:#D4D8E0"></i><span>fg #D4D8E0</span></div>
+<div class="sw"><i style="background:#E06C6C"></i><span>red #E06C6C</span></div>
+<div class="sw"><i style="background:#8CC98A"></i><span>green #8CC98A</span></div>
+<div class="sw"><i style="background:#E5C07B"></i><span>yellow #E5C07B</span></div>
+<div class="sw"><i style="background:#6CA8E8"></i><span>blue #6CA8E8</span></div>
+<div class="sw"><i style="background:#B39DDB"></i><span>purple #B39DDB</span></div>
+<div class="sw"><i style="background:#6CC5C0"></i><span>cyan #6CC5C0</span></div>
+<div class="sw"><i style="background:#FFB454"></i><span>cursor #FFB454</span></div>
+</div>
+<p>The Neovim colorscheme and the Oh My Posh theme use the same palette.</p>
+
+<h2>Profiles</h2>
+<p>PowerShell, Windows PowerShell, Command Prompt, Azure Cloud Shell, Git Bash, Ubuntu, and the Visual Studio developer prompts. The new-tab menu lists all remaining profiles.</p>
+
+<h2>Customizing</h2>
+<p>Edit <code>windows-terminal-settings.json</code> in the repo (or use the Settings UI, which writes to the same linked file). Reference: <a href="https://aka.ms/terminal-documentation">aka.ms/terminal-documentation</a>.</p>
+
+</div></main>
+</body>
+</html>

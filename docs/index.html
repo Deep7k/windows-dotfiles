@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation - .dotfiles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html">.dotfiles</a>
+<nav><a href="index.html" aria-current="page">Installation</a><a href="neovim.html">Neovim</a><a href="windows-terminal.html">Windows Terminal</a><a href="powershell.html">PowerShell</a><a href="https://github.com/Deep7k/windows-dotfiles">GitHub</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Installation</h1>
+<p class="lead">Set up, check and remove this Windows environment with <code>setup.ps1</code>.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+<li><a href="https://git-scm.com/">Git</a></li>
+<li><a href="https://github.com/PowerShell/PowerShell">PowerShell 7+</a>, started as Administrator (links need it)</li>
+<li>Internet access (winget, PSGallery and font downloads)</li>
+</ul>
+
+<h2>Get the repo</h2>
+<pre><code>git clone https://github.com/Deep7k/windows-dotfiles.git "$env:USERPROFILE\.dotfiles"
+cd ~\.dotfiles
+.\setup.ps1</code></pre>
+<p>If scripts are blocked: <code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code> then <code>Unblock-File .\setup.ps1</code>.</p>
+
+<h2>The menu</h2>
+<div class="table-scroll"><table>
+<tr><th>Option</th><th>What it does</th></tr>
+<tr><td>1. Check and install</td><td>Installs only what is missing: Windows Terminal, Oh My Posh, Notepad++ and Neovim through winget. Optionally installs fonts and the apps in <code>optional-apps.json</code>. Links the config files, copies the Notepad++ config, installs the <code>Terminal-Icons</code> and <code>posh-git</code> modules, and offers to set your git name and email. Safe to re-run.</td></tr>
+<tr><td>2. Verify</td><td>Read-only report with <code>[ OK ]</code> or <code>[MISSING]</code> for each app, font, link, module and the git identity.</td></tr>
+<tr><td>3. Remove</td><td>Removes every dotfiles link so each tool falls back to its default config. Backs up the Notepad++ config to a zip, then removes it. Can also uninstall the winget apps and PowerShell modules. Asks before doing anything.</td></tr>
+<tr><td>4. Help</td><td>Opens these docs.</td></tr>
+<tr><td>5. Exit</td><td>Leaves the menu.</td></tr>
+</table></div>
+
+<h2>Non-interactive use</h2>
+<pre><code>.\setup.ps1 -Action Install -WithFonts -WithOptionalApps
+.\setup.ps1 -Action Verify
+.\setup.ps1 -Action Remove
+.\setup.ps1 -Action Help</code></pre>
+
+<h2>What gets linked</h2>
+<div class="table-scroll"><table>
+<tr><th>Link</th><th>Points to</th></tr>
+<tr><td><code>%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json</code></td><td><code>windows-terminal-settings.json</code></td></tr>
+<tr><td><code>Documents\Powershell</code></td><td><code>Powershell\</code></td></tr>
+<tr><td><code>%USERPROFILE%\.gitconfig</code></td><td><code>gitconfig</code></td></tr>
+<tr><td><code>%LOCALAPPDATA%\nvim</code></td><td><code>nvim\</code></td></tr>
+</table></div>
+<p>Notepad++ settings are copied, not linked.</p>
+<div class="note"><strong>Backups.</strong> A real file or folder already at a link location is renamed to <code>&lt;name&gt;.old.&lt;timestamp&gt;</code> before linking. Remove does not restore these, so you get the defaults. Rename one back by hand if you want it.</div>
+
+<h2>Fonts</h2>
+<p>With fonts enabled, setup installs <strong>CaskaydiaCove NF</strong> (Nerd Font, used by Windows Terminal) and <strong>JetBrains Mono</strong>. Fonts already present are skipped.</p>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Run as Administrator</strong> or the script refuses to start.</li>
+<li><strong>Prompt shows boxes instead of icons:</strong> install the fonts and restart Windows Terminal.</li>
+<li><strong>A link shows Exists in Verify:</strong> a real file is in the way. Run option 1 to back it up and link.</li>
+</ul>
+
+</div></main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neovim - .dotfiles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html">.dotfiles</a>
+<nav><a href="index.html">Installation</a><a href="neovim.html" aria-current="page">Neovim</a><a href="windows-terminal.html">Windows Terminal</a><a href="powershell.html">PowerShell</a><a href="https://github.com/Deep7k/windows-dotfiles">GitHub</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Neovim</h1>
+<p class="lead">Config lives in <code>nvim/</code> and is linked to <code>%LOCALAPPDATA%\nvim</code>. <code>vim</code> and <code>vi</code> are aliases for <code>nvim</code> in PowerShell.</p>
+
+<h2>Layout</h2>
+<div class="table-scroll"><table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td><code>init.lua</code></td><td>Sets <kbd>Space</kbd> as leader, loads the modules below, applies the <code>steady</code> colorscheme.</td></tr>
+<tr><td><code>lua/options.lua</code></td><td>Editor options.</td></tr>
+<tr><td><code>lua/keymaps.lua</code></td><td>Keymaps. Everything else is stock vim.</td></tr>
+<tr><td><code>lua/plugins.lua</code></td><td>Plugins (via <code>vim.pack</code>), LSP and plugin keymaps.</td></tr>
+<tr><td><code>colors/steady.lua</code></td><td>Colorscheme matching the Windows Terminal "Steady" scheme.</td></tr>
+<tr><td><code>nvim-pack-lock.json</code></td><td>Plugin lockfile written by Neovim. Commit it.</td></tr>
+</table></div>
+
+<h2>Options</h2>
+<ul>
+<li>Line numbers: absolute plus relative, current line highlighted, sign column always on</li>
+<li>4-space indents, spaces not tabs; no line wrapping; 8 lines of scroll margin</li>
+<li>Search ignores case unless the pattern has capitals</li>
+<li>New splits open right and below; persistent undo; system clipboard shared (<code>unnamedplus</code>)</li>
+</ul>
+
+<h2>Keymaps</h2>
+<p>Leader is <kbd>Space</kbd>.</p>
+<div class="table-scroll"><table>
+<tr><th>Keys</th><th>Mode</th><th>Action</th></tr>
+<tr><td><kbd>Space w</kbd></td><td>normal</td><td>Write file</td></tr>
+<tr><td><kbd>Space q</kbd></td><td>normal</td><td>Quit window</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>normal</td><td>Clear search highlight</td></tr>
+<tr><td><kbd>&lt;</kbd> <kbd>&gt;</kbd></td><td>visual</td><td>Indent and keep the selection</td></tr>
+<tr><td><kbd>Ctrl h/j/k/l</kbd></td><td>normal</td><td>Move between windows</td></tr>
+<tr><td><kbd>Space d</kbd></td><td>normal</td><td>Show diagnostics for the line</td></tr>
+<tr><td><kbd>Space e</kbd></td><td>normal</td><td>File explorer (mini.files)</td></tr>
+<tr><td><kbd>Space f f</kbd></td><td>normal</td><td>Find files</td></tr>
+<tr><td><kbd>Space f g</kbd></td><td>normal</td><td>Live grep</td></tr>
+<tr><td><kbd>Space f b</kbd></td><td>normal</td><td>Buffers</td></tr>
+<tr><td><kbd>Space f h</kbd></td><td>normal</td><td>Help tags</td></tr>
+<tr><td><kbd>]h</kbd> <kbd>[h</kbd></td><td>normal</td><td>Next / previous git hunk</td></tr>
+<tr><td><kbd>Space h p</kbd></td><td>normal</td><td>Preview hunk</td></tr>
+<tr><td><kbd>Space h r</kbd></td><td>normal</td><td>Reset hunk</td></tr>
+<tr><td><kbd>Space h b</kbd></td><td>normal</td><td>Blame line</td></tr>
+</table></div>
+<p>Press <kbd>Space</kbd> and wait: which-key lists the available keys.</p>
+
+<h2>Plugins</h2>
+<div class="table-scroll"><table>
+<tr><th>Plugin</th><th>Use</th></tr>
+<tr><td>mini.nvim</td><td>File explorer, picker, statusline, auto-pairs</td></tr>
+<tr><td>nvim-lspconfig</td><td>Language server configs</td></tr>
+<tr><td>mason.nvim</td><td>Installs language servers</td></tr>
+<tr><td>gitsigns.nvim</td><td>Git signs and hunk actions</td></tr>
+<tr><td>which-key.nvim</td><td>Keymap hints</td></tr>
+</table></div>
+
+<h2>Language servers</h2>
+<p>Bash and PowerShell servers are enabled but not installed automatically. Install them once inside Neovim:</p>
+<pre><code>:MasonInstall bash-language-server powershell-editor-services</code></pre>
+<p>Completion starts automatically when a server attaches.</p>
+
+<h2>Updating plugins</h2>
+<p>Plugins are installed on first launch. Update with <code>:lua vim.pack.update()</code>. The lockfile changes in the repo when you do.</p>
+
+<h2>Basic vim survival</h2>
+<div class="table-scroll"><table>
+<tr><td><kbd>i</kbd></td><td>Insert mode</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Back to normal mode</td></tr>
+<tr><td><code>:w</code> / <code>:q</code> / <code>:wq</code> / <code>:q!</code></td><td>Write / quit / both / quit without saving</td></tr>
+<tr><td><code>:help</code></td><td>Built-in manual, or <code>:Tutor</code> for a guided lesson</td></tr>
+</table></div>
+
+</div></main>
+</body>
+</html>

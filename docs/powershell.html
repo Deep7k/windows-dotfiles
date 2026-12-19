@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerShell - .dotfiles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html">.dotfiles</a>
+<nav><a href="index.html">Installation</a><a href="neovim.html">Neovim</a><a href="windows-terminal.html">Windows Terminal</a><a href="powershell.html" aria-current="page">PowerShell</a><a href="https://github.com/Deep7k/windows-dotfiles">GitHub</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>PowerShell</h1>
+<p class="lead">Profile and prompt live in <code>Powershell/</code>, linked to <code>Documents\Powershell</code>.</p>
+
+<h2>What loads at startup</h2>
+<ol>
+<li>UTF-8 input and output encoding</li>
+<li>Oh My Posh prompt using <code>steady.omp.json</code></li>
+<li>Modules <code>Terminal-Icons</code> (file icons in listings) and <code>posh-git</code></li>
+<li>PSReadLine settings, aliases, <code>GIT_SSH</code> set to Windows OpenSSH, tab completion for <code>winget</code> and <code>az</code></li>
+</ol>
+
+<h2>Aliases</h2>
+<div class="table-scroll"><table>
+<tr><th>Alias</th><th>Runs</th></tr>
+<tr><td><code>vim</code>, <code>vi</code></td><td><code>nvim</code></td></tr>
+<tr><td><code>npp</code></td><td>Notepad++</td></tr>
+<tr><td><code>wget</code></td><td><code>Invoke-WebRequest</code></td></tr>
+<tr><td><code>iamhere</code></td><td><code>Send-Keystroke</code></td></tr>
+<tr><td><code>dtagc</code></td><td><code>ConvertTo-TagCSV</code></td></tr>
+</table></div>
+
+<h2>Functions</h2>
+<h3><code>Send-Keystroke</code> (<code>iamhere</code>)</h3>
+<p>Sends <kbd>Shift+F15</kbd> every few seconds so the machine looks active.</p>
+<pre><code>iamhere -Verbose -KeystrokeInterval 30 -Until 60</code></pre>
+<ul>
+<li><code>-KeystrokeInterval</code> seconds between keystrokes (default 40)</li>
+<li><code>-Until</code> stop after this many minutes (default: run until Ctrl+C)</li>
+<li><code>-Verbose</code> print each keystroke time</li>
+</ul>
+<h3><code>ConvertTo-TagCSV</code> (<code>dtagc</code>)</h3>
+<p>Turns a copied Danbooru tag list into a comma-separated line: drops blanks, <code>?</code> rows and trailing post counts such as <code>12.3k</code>.</p>
+<pre><code>dtagc -Paste            # from the clipboard
+dtagc -FilePath tags.txt</code></pre>
+
+<h2>Line editing (PSReadLine)</h2>
+<div class="table-scroll"><table>
+<tr><th>Keys</th><th>Action</th></tr>
+<tr><td>Emacs mode</td><td><kbd>Ctrl+A</kbd> / <kbd>Ctrl+E</kbd> line start and end, <kbd>Ctrl+R</kbd> history search</td></tr>
+<tr><td><kbd>Ctrl+D</kbd></td><td>Delete character</td></tr>
+<tr><td><kbd>Ctrl+Left</kbd> / <kbd>Ctrl+Right</kbd></td><td>Move by word</td></tr>
+<tr><td><kbd>Ctrl+Backspace</kbd></td><td>Delete previous word</td></tr>
+</table></div>
+<p>Suggestions come from history and are shown as a list. Duplicate history entries are ignored and the bell is off.</p>
+
+<h2>Oh My Posh prompt</h2>
+<p>The <code>steady</code> theme shows the OS icon, <code>user@host</code>, the current path and git branch (status checks are off for speed). To switch themes, change the file name in the <code>oh-my-posh --init</code> line of the profile. Other themes in <code>Powershell/oh-my-posh/</code>: <code>catppuccin_mocha</code> and <code>BlueOwlNew</code>.</p>
+
+<h2>Customizing</h2>
+<p>Edit <code>Powershell\Microsoft.PowerShell_profile.ps1</code> in the repo and reload with <code>. $PROFILE</code>. Docs: <a href="https://learn.microsoft.com/powershell/">learn.microsoft.com/powershell</a> and <a href="https://ohmyposh.dev/docs">ohmyposh.dev</a>.</p>
+
+</div></main>
+</body>
+</html>
