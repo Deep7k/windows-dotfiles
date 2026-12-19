@@ -60,6 +60,7 @@ try {
     winget install -e --accept-source-agreements --accept-package-agreements Microsoft.WindowsTerminal > $null
     winget install -e --accept-source-agreements --accept-package-agreements JanDeDobbeleer.OhMyPosh > $null
     winget install -e --accept-source-agreements --accept-package-agreements Notepad++.Notepad++ > $null
+    winget install -e --accept-source-agreements --accept-package-agreements Neovim.Neovim > $null
 }
 catch {
     Write-Error "Failed to install dependencies. Error: $_"
@@ -139,6 +140,8 @@ $powershellDirPath = Join-Path ([System.Environment]::GetFolderPath('MyDocuments
 $powershellDirTarget = (Resolve-Path "$PSScriptRoot\Powershell").Path
 $gitconfigPath = "$env:USERPROFILE\.gitconfig"
 $gitconfigTarget = (Resolve-Path "$PSScriptRoot\gitconfig").Path
+$nvimPath = "$env:LOCALAPPDATA\nvim"
+$nvimTarget = (Resolve-Path "$PSScriptRoot\nvim").Path
 $notepadDataPath = "$env:APPDATA\Notepad++"
 $notepadTarget = (Resolve-Path "$PSScriptRoot\Notepad++").Path
 
@@ -163,6 +166,7 @@ try {
     BackupAndLink $wtSettingsPath $wtSettingsTarget
     BackupAndLink $powershellDirPath $powershellDirTarget
     BackupAndLink $gitconfigPath $gitconfigTarget
+    BackupAndLink $nvimPath $nvimTarget
 }
 catch {
     Write-Error "Unable to create symlinks. Error: $_"

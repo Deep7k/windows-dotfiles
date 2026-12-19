@@ -3,7 +3,7 @@
 
 # Prompt Configuration
 $MyDocuments = [Environment]::GetFolderPath("MyDocuments")
-oh-my-posh --init --shell pwsh --config "$MyDocuments\Powershell\oh-my-posh\catppuccin_mocha.omp.json" | Invoke-Expression
+oh-my-posh --init --shell pwsh --config "$MyDocuments\Powershell\oh-my-posh\steady.omp.json" | Invoke-Expression
 
 # Import modules
 Import-Module -Name Terminal-Icons
