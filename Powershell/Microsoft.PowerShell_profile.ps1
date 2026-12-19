@@ -27,6 +27,8 @@ Set-PSReadLineOption -HistoryNoDuplicates:$True
 # Aliases
 Set-Alias npp 'C:\Program Files\Notepad++\notepad++.exe'
 Set-Alias wget Invoke-WebRequest
+Set-Alias vim nvim
+Set-Alias vi nvim
 New-Alias -Name iamhere -Value Send-Keystroke
 New-Alias -Name dtagc -Value ConvertTo-TagCSV
 
