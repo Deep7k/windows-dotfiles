@@ -18,7 +18,7 @@
 <h2>Prerequisites</h2>
 <ul>
 <li><a href="https://git-scm.com/">Git</a></li>
-<li><a href="https://github.com/PowerShell/PowerShell">PowerShell 7+</a>, started as Administrator (links need it)</li>
+<li><a href="https://github.com/PowerShell/PowerShell">PowerShell 7+</a>. Start it normally; the script asks for admin rights only when a step needs them</li>
 <li>Internet access (winget, PSGallery and font downloads)</li>
 </ul>
 
@@ -31,7 +31,7 @@ cd ~\.dotfiles
 <h2>The menu</h2>
 <div class="table-scroll"><table>
 <tr><th>Option</th><th>What it does</th></tr>
-<tr><td>1. Check and install</td><td>Installs only what is missing: Windows Terminal, Oh My Posh, Notepad++ and Neovim through winget. Optionally installs fonts and the apps in <code>optional-apps.json</code>. Links the config files, copies the Notepad++ config, installs the <code>Terminal-Icons</code> and <code>posh-git</code> modules, and offers to set your git name and email. Safe to re-run.</td></tr>
+<tr><td>1. Check and install</td><td>Installs only what is missing: Windows Terminal, Oh My Posh, Notepad++ and Neovim through winget. Optionally installs fonts and the apps in <code>optional-apps.json</code>. Links the config files, copies the Notepad++ config, installs the <code>Terminal-Icons</code> and <code>posh-git</code> modules, and offers to set your git name and email. Opens one elevated window for the admin parts. Safe to re-run.</td></tr>
 <tr><td>2. Verify</td><td>Read-only report with <code>[ OK ]</code> or <code>[MISSING]</code> for each app, font, link, module and the git identity.</td></tr>
 <tr><td>3. Remove</td><td>Removes every dotfiles link so each tool falls back to its default config. Backs up the Notepad++ config to a zip, then removes it. Can also uninstall the winget apps and PowerShell modules. Asks before doing anything.</td></tr>
 <tr><td>4. Help</td><td>Opens these docs.</td></tr>
@@ -60,7 +60,7 @@ cd ~\.dotfiles
 
 <h2>Troubleshooting</h2>
 <ul>
-<li><strong>Run as Administrator</strong> or the script refuses to start.</li>
+<li><strong>UAC prompt did not appear or was cancelled:</strong> the step is skipped and nothing changes. Choose the option again. Verify and Help never need admin.</li>
 <li><strong>Prompt shows boxes instead of icons:</strong> install the fonts and restart Windows Terminal.</li>
 <li><strong>A link shows Exists in Verify:</strong> a real file is in the way. Run option 1 to back it up and link.</li>
 </ul>

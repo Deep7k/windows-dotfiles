@@ -26,7 +26,7 @@ The Windows Terminal, Neovim and prompt themes share one color palette, called S
 
 ## Install
 
-You need [Git](https://git-scm.com/) and [PowerShell 7](https://github.com/PowerShell/PowerShell). Start PowerShell as Administrator, because creating symlinks requires it.
+You need [Git](https://git-scm.com/) and [PowerShell 7](https://github.com/PowerShell/PowerShell). Run it from a normal PowerShell window. Steps that need admin rights (symlinks, fonts, installs) open an elevated window and you approve the Windows UAC prompt. If you cancel the prompt, nothing is changed.
 
 ```powershell
 git clone https://github.com/Deep7k/windows-dotfiles.git "$env:USERPROFILE\.dotfiles"
