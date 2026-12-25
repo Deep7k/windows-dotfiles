@@ -31,9 +31,9 @@ cd ~\.dotfiles
 <h2>The menu</h2>
 <div class="table-scroll"><table>
 <tr><th>Option</th><th>What it does</th></tr>
-<tr><td>1. Check and install</td><td>Installs only what is missing: Windows Terminal, Oh My Posh, Notepad++ and Neovim through winget. Optionally installs fonts and the apps in <code>optional-apps.json</code>. Links the config files, copies the Notepad++ config, installs the <code>Terminal-Icons</code> and <code>posh-git</code> modules, and offers to set your git name and email. Opens one elevated window for the admin parts. Safe to re-run.</td></tr>
-<tr><td>2. Verify</td><td>Read-only report with <code>[ OK ]</code> or <code>[MISSING]</code> for each app, font, link, module and the git identity.</td></tr>
-<tr><td>3. Remove</td><td>Removes every dotfiles link so each tool falls back to its default config. Backs up the Notepad++ config to a zip, then removes it. Can also uninstall the winget apps and PowerShell modules. Asks before doing anything.</td></tr>
+<tr><td>1. Check and install</td><td>Installs what is missing (Windows Terminal, Oh My Posh, Notepad++, Neovim), links the config files, copies the Notepad++ config and installs the <code>Terminal-Icons</code> and <code>posh-git</code> modules. Asks about fonts, the apps in <code>optional-apps.json</code> and your git name and email. The admin parts run in one elevated window. Re-running is fine.</td></tr>
+<tr><td>2. Verify</td><td>Prints <code>[ OK ]</code> or <code>[MISSING]</code> for each app, font, link, module and the git identity. Changes nothing.</td></tr>
+<tr><td>3. Remove</td><td>Deletes the links so each tool uses its default config again. Zips the Notepad++ config before removing it. Asks whether to uninstall the winget apps and the modules.</td></tr>
 <tr><td>4. Help</td><td>Opens these docs.</td></tr>
 <tr><td>5. Exit</td><td>Leaves the menu.</td></tr>
 </table></div>
@@ -53,16 +53,16 @@ cd ~\.dotfiles
 <tr><td><code>%LOCALAPPDATA%\nvim</code></td><td><code>nvim\</code></td></tr>
 </table></div>
 <p>Notepad++ settings are copied, not linked.</p>
-<div class="note"><strong>Backups.</strong> A real file or folder already at a link location is renamed to <code>&lt;name&gt;.old.&lt;timestamp&gt;</code> before linking. Remove does not restore these, so you get the defaults. Rename one back by hand if you want it.</div>
+<div class="note">If a real file or folder is already at a link location, it is renamed to <code>&lt;name&gt;.old.&lt;timestamp&gt;</code> before linking. Remove leaves those backups alone, so rename one back by hand if you want it.</div>
 
 <h2>Fonts</h2>
-<p>With fonts enabled, setup installs <strong>CaskaydiaCove NF</strong> (Nerd Font, used by Windows Terminal) and <strong>JetBrains Mono</strong>. Fonts already present are skipped.</p>
+<p>If you say yes to fonts, setup installs CaskaydiaCove NF (a Nerd Font, used by Windows Terminal) and JetBrains Mono, skipping any already installed.</p>
 
 <h2>Troubleshooting</h2>
 <ul>
-<li><strong>UAC prompt did not appear or was cancelled:</strong> the step is skipped and nothing changes. Choose the option again. Verify and Help never need admin.</li>
-<li><strong>Prompt shows boxes instead of icons:</strong> install the fonts and restart Windows Terminal.</li>
-<li><strong>A link shows Exists in Verify:</strong> a real file is in the way. Run option 1 to back it up and link.</li>
+<li>If the UAC prompt is cancelled or never shows, the step is skipped and nothing changes. Pick the option again. Verify and Help never need admin.</li>
+<li>Boxes instead of icons in the prompt means the fonts are missing. Install them and restart Windows Terminal.</li>
+<li>Verify showing Exists for a link means a real file is in the way. Option 1 backs it up and links.</li>
 </ul>
 
 </div></main>
